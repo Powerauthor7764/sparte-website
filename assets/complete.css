@@ -3,3 +3,33 @@
 @media(max-width:800px){.complete-section{padding:65px 24px}.why-spartec,.application-layout{grid-template-columns:1fr;gap:35px}.process-highlights{grid-template-columns:1fr}.service-directory{grid-template-columns:1fr}.application-layout figure{position:static}.application-layout ul{columns:1}.reasons li{font-size:18px}.spactec_PageContent p,.spactec_PageContent li{font-size:16px}#spartecMaterialSideBar{position:static}.spactec_PageContent table{display:block;overflow-x:auto}}
 
 .restored-related{max-width:1200px;margin:60px auto;padding:35px 5%;border-top:1px solid #d7dce5}.restored-related ul{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.archive-entry{padding:30px 0;border-bottom:1px solid #d7dce5}.restored-archive nav{display:flex;gap:24px;padding:30px 0}@media(max-width:700px){.restored-related ul{grid-template-columns:1fr}}
+
+/* James revisions — Who We Are, markets, capabilities */
+.who-hero,.markets-hero{min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:80px var(--page-gutter) 70px;background-size:cover;background-position:center;color:#fff}
+.who-hero h1,.markets-hero h1{font-size:clamp(48px,6vw,92px)!important;line-height:1.05!important;font-weight:400!important;max-width:1100px;margin:12px 0 18px}
+.who-hero p,.markets-hero p{max-width:640px;font-size:20px;line-height:1.55;color:#dce4f1}
+.who-body{display:grid;grid-template-columns:1.35fr .9fr;gap:6vw;padding:90px var(--page-gutter);align-items:start}
+.who-body h2{font-size:clamp(36px,4vw,64px)!important;line-height:1.1!important;font-weight:400!important;margin:12px 0 24px}
+.who-body p{font-size:18px;line-height:1.75;max-width:720px;color:#243247}
+.who-aside img{width:100%;height:auto;display:block;margin-bottom:28px}
+.who-aside ul{list-style:none;padding:0;margin:0;border-top:1px solid #d7dce5}
+.who-aside li{padding:16px 0;border-bottom:1px solid #d7dce5;font-size:17px}
+.who-facilities{display:block}
+.who-plants{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:36px 0 48px}
+.who-plants article{border-top:1px solid #d7dce5;padding-top:18px}
+.who-plants h3{font-size:22px!important;font-weight:500!important;margin:0 0 10px}
+.markets-page{padding:70px var(--page-gutter) 100px}
+.market-block{padding:48px 0;border-bottom:1px solid #d7dce5;max-width:900px}
+.market-block h2{font-size:clamp(28px,3vw,44px)!important;font-weight:400!important;margin:8px 0 16px}
+.market-pending{opacity:.75;font-size:15px}
+.market-list-10{display:grid;grid-template-columns:1fr 1fr}
+.cap-lede,.services-note{max-width:720px;font-size:18px;line-height:1.6;margin:18px 0 28px;color:#3a4a61}
+.cap-grid-4{grid-template-columns:repeat(2,1fr)}
+.cap-card b{font-weight:500;font-size:14px;letter-spacing:.02em}
+.lean-return{padding-top:20px!important;padding-bottom:60px!important}
+@media(max-width:900px){
+  .who-body,.who-plants,.market-list-10,.cap-grid-4{grid-template-columns:1fr}
+  .who-hero,.markets-hero{min-height:420px;padding:70px 24px 50px}
+  .who-body{padding:60px 24px}
+  .markets-page{padding:40px 24px 70px}
+}

@@ -1,0 +1,8 @@
+node_modules/
+*.mp3
+*.mp4
+*.mid
+*.zip
+*.sql
+_tmp*
+_parse_*.py

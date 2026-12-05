@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/who-we-are",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/who-we-are/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/index.html",
+      "destination": "/who-we-are/",
+      "permanent": true
+    }
+  ]
+}
