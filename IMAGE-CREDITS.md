@@ -1,3 +1,14 @@
 # Image sources
 Automotive hero: Martin Katler, https://unsplash.com/photos/a-silver-sports-car-on-a-road-pF18ktGOI2c — Unsplash License, https://unsplash.com/license. Downloaded at 3840 pixels wide. Illustrative automotive application image; no claim of a Spartec-manufactured pictured vehicle or endorsement.
 Manufacturing photograph and original partner marks: supplied through Spartec's existing website assets. Original defense photograph retained as requested.
+
+## UAV illustrative stock image — 2026-12-05
+
+- **Asset:** Urban Takeoff.jpg (linked externally; not a Spartec product photograph)
+- **Photographer:** Natasha L. (Wikimedia Commons user Lupinia)
+- **Source:** https://commons.wikimedia.org/wiki/File:Urban_Takeoff.jpg
+- **File:** https://upload.wikimedia.org/wikipedia/commons/5/50/Urban_Takeoff.jpg
+- **License:** CC0 1.0 Universal Public Domain Dedication; commercial reuse permitted, attribution not required.
+- **Used in:** Homepage UAV carousel/card; UAV information page.
+- **Presentation restriction:** Illustrative UAV imagery only. Do not imply Spartec manufactured the aircraft or participated in the depicted testing.
+- **Operational note:** Replace external image dependency with an approved, locally hosted original if available.
