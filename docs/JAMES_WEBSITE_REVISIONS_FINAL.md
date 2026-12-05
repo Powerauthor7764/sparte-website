@@ -2,6 +2,7 @@
 
 **Branch:** `feat/spartec-james-final-website-revisions`  
 **Starting commit:** `c5e9cec`  
+**Final commit:** `15736c2`  
 **Repository:** `Powerauthor7764/sparte-website`  
 **Local path:** `c:\Users\Leonard\Downloads\sparte-website-deploy`  
 **Production:** not pushed, not merged, not deployed
