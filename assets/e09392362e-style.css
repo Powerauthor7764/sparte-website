@@ -5,7 +5,7 @@ Author: ThemeFusion
 Author URI: https://theme-fusion.com
 Template: Avada
 Version: 1.0.0
-Text Domain:  Avada
+Text Domain: Avada
 */
 
 .spactec_PageContent.case-study-page{width: 55%!important;}
@@ -14,11 +14,11 @@ Text Domain:  Avada
 
 @media only screen and (max-width: 1268px){
 .spactec_PageContent.case-study-page {
-	    width: 100% !important;
+	 width: 100% !important;
 }
 #spartecMaterialSideBar {
-    display: inline-block!important;
-    float: none!important;
+ display: inline-block!important;
+ float: none!important;
 	width:100%!important;
 }
 }

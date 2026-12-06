@@ -132,3 +132,9 @@ See final commit message on this branch after commit. **Do not push without auth
 - Retirement of kit-cutting / metal / fabrication pages  
 - Credential claim precision  
 - UAV image licence confirmation  
+
+## 2026-12-06 follow-up fixes
+- Credential badge images remapped to `assets/credentials-cmmc.jpg` / `assets/credentials-itar-cgp.jpg` with visibility CSS; verified loading in screenshots.
+- Capability card images swapped to larger header assets (manufacturing, tooling design, trimming, quality).
+- Em/en dashes and middle-dot separators normalized across HTML/CSS/MD review content.
+- Built-vs-not audit: `docs/BUILT_VS_NOT.md`.

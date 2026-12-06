@@ -1,4 +1,4 @@
-# Spartec — completed static website package
+# Spartec - completed static website package
 
 77 pages preserve the included service, quality, learning-centre, article and archive content, with four new division pages and two website notices. Open index.html or use the standalone offline HTML. The live Spartec website has not been changed.
 

@@ -1,12 +1,12 @@
 .popup-template .modal {
 
-  opacity: 0;
+ opacity: 0;
 
-  -webkit-transition: all 250ms ease;
+ -webkit-transition: all 250ms ease;
 
-  -o-transition: all 250ms ease;
+ -o-transition: all 250ms ease;
 
-  transition: all 250ms ease;
+ transition: all 250ms ease;
 
 }
 
@@ -14,12 +14,12 @@
 
 .popup-template .modal.is-open {
 
-  opacity: 1;
+ opacity: 1;
 
-  -webkit-transition: all 250ms ease;
+ -webkit-transition: all 250ms ease;
 
-  -o-transition: all 250ms ease;
+ -o-transition: all 250ms ease;
 
-  transition: all 250ms ease;
+ transition: all 250ms ease;
 
 }

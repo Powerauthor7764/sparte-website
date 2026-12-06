@@ -1,4 +1,4 @@
-# Content audit — 9 November 2026
+# Content audit - 9 November 2026
 
 Fetched 73 linked source URLs: 71 HTML pages and two image responses. All 71 page routes now have local equivalents, plus four division pages and two preview notices: 77 pages total.
 
