@@ -273,3 +273,29 @@ body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0
 @keyframes sp-menu-enter{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.sp-cinema-item{animation:none!important;opacity:1!important;transform:none!important}}
 @media(max-width:760px){.home .division-controls button[data-go]{padding-top:12px}.home .division-slide.active:after{animation-name:sp-cinema-drift}}
+
+
+/* James review: consistent edge-to-edge imagery and dark secondary heroes. */
+body.sp-preview #main .cap-card{display:block;position:relative;isolation:isolate;overflow:hidden;min-width:0}
+body.sp-preview #main .cap-card>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center;display:block;filter:brightness(.88) saturate(.88)}
+body.sp-preview #main .cap-card>div{position:relative;z-index:1;min-height:inherit;background:linear-gradient(180deg,rgba(4,12,19,.42),rgba(4,12,19,.07) 32%,rgba(4,12,19,.84) 79%,rgba(4,12,19,.96));padding:clamp(23px,2vw,38px)}
+body.sp-preview #main .cap-card h3{margin:auto 0 14px!important;line-height:1.14!important;text-wrap:balance}
+body.sp-preview #main .cap-card p{min-height:48px;margin:0 0 4px!important;max-width:85%;color:#f3f5f7}
+body.sp-preview #main .cap-card b{bottom:28px;right:26px}
+body.sp-preview #main .cap-grid{align-items:stretch}
+body.sp-preview #main .cap-card:hover>img,body.sp-preview #main .cap-card:focus-visible>img{filter:brightness(1) saturate(.95)}
+.home .division-slide[data-slide="0"]:before{background:linear-gradient(90deg,#050d16e8 0%,#0817267a 43%,#08172612 100%)}
+.home .division-slide[data-slide="0"]:after{filter:brightness(1.13)}
+.sp-who-hero,.sc-hero{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#080e16;min-height:clamp(530px,72svh,830px)}
+.sp-who-hero-image,.sc-hero-image{position:absolute!important;inset:0!important;width:100%;height:100%;min-height:0!important;max-height:none!important;z-index:-1}
+.sp-who-hero-image:after,.sc-hero-image:after{background:linear-gradient(90deg,rgba(5,11,18,.94) 0%,rgba(5,11,18,.77) 38%,rgba(5,11,18,.20) 78%,rgba(5,11,18,.12))!important}
+.sp-who-hero-copy,.sc-hero-copy{position:relative;width:100%;max-width:1100px;padding:clamp(70px,8vw,140px) 7vw;z-index:1}
+.sp-who-hero-copy p,.sc-hero-copy p{color:#e0e7ee}
+.sp-who-hero h1,.sc-hero h1{max-width:900px;text-wrap:balance}
+.sp-mini-hero,.sc-hub-hero,.sp-contact-direct{background-color:#080e16}
+@media(prefers-reduced-motion:no-preference){
+.sp-who-hero-image img,.sc-hero-image img{animation:sp-secondary-drift 1.6s cubic-bezier(.16,1,.3,1) both}
+.sc-hero-image img[src$="automotive-unbranded-concept.png"]{animation:none;transform:scale(1.15)}
+}
+@keyframes sp-secondary-drift{from{transform:scale(1.065)}to{transform:scale(1)}}
+@media(max-width:760px){.sp-who-hero,.sc-hero{min-height:580px}.sp-who-hero-copy,.sc-hero-copy{padding:75px 24px}.sp-who-hero-image:after,.sc-hero-image:after{background:linear-gradient(90deg,#050b12e8,#050b1266),linear-gradient(0deg,#050b12b0,transparent)!important}body.sp-preview #main .cap-card{min-height:360px}}
