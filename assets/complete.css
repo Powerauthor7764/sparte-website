@@ -221,3 +221,7 @@ body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0
 .sp-contact-options .sp-contact-preview-note{font-size:13px!important;color:#c8d5df!important;line-height:1.5}
 @media(max-width:900px){.sp-contact-direct{grid-template-columns:1fr;gap:35px}}
 @media(max-width:600px){.sp-contact-direct{padding:60px 24px}.sp-contact-direct h1{font-size:43px!important}}
+
+/* Shared header consistency on the dedicated Markets and UAV pages. */
+.sp-standalone .sp-header a{text-decoration:none!important}
+.sp-standalone .sp-header a:hover,.sp-standalone .sp-header a:focus-visible{text-decoration:none!important}
