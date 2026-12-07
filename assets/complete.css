@@ -235,3 +235,41 @@ body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0
 @media(max-width:2000px){.home .division-slide.sp-auto-concept-bg{background-size:auto 116%}.division-detail.sp-auto-concept-bg{background-size:cover,auto 116%}}
 .sp-auto-image-note{display:block;color:#dce8ef;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0;line-height:1.5}
 @media(prefers-reduced-motion:reduce){#oem-automotive .sp-market-media img,#oem-automotive:hover .sp-market-media img{transform:scale(1.15)!important;transition:none!important}}
+
+
+/* Cinematic motion system — progressive enhancement, no external runtime. */
+@media(prefers-reduced-motion:no-preference){
+.home .division-slide{transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),visibility 1.15s;isolation:isolate}
+.home .division-slide:after{background-size:cover;transform:scale(1.04);will-change:transform}
+.home .division-slide.active:after{animation:sp-cinema-drift 8s cubic-bezier(.2,.45,.35,1) both}
+.home .division-slide.sp-auto-concept-bg:after{background-size:cover;transform-origin:center}
+.home .division-slide.active>div>*{animation:sp-cinema-enter .85s cubic-bezier(.16,1,.3,1) both}
+.home .division-slide.active>div>h1,.home .division-slide.active>div>h2{animation-delay:.12s}
+.home .division-slide.active>div>p{animation-delay:.23s}
+.home .division-slide.active>div>.sp-auto-image-note{animation-delay:.29s}
+.home .division-slide.active>div>.division-button{animation-delay:.34s}
+.home .division-hero.motion-paused .division-slide.active:after{animation-play-state:paused}
+.home .division-controls button[data-go]{position:relative;border-top:1px solid #ffffff66;padding-top:18px;transition:color .3s}
+.home .division-controls button[data-go]:before{content:"";position:absolute;top:-2px;left:0;right:0;height:3px;background:#d4e7ff;transform:scaleX(0);transform-origin:left}
+.home .division-controls button[aria-pressed=true]:before{animation:sp-slide-progress 8s linear both}
+.home .division-hero.motion-paused .division-controls button[aria-pressed=true]:before{animation-play-state:paused}
+.home .division-controls button[data-go]:hover{color:#fff}
+.sp-cinema-item{animation:sp-cinema-enter .85s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--sp-motion-delay,0ms)}
+.division-card>img,.sp-market-media img,.cap-card img,.sc-hero-image img,.sp-who-hero-image img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+.division-card:hover>img,.division-card:focus-visible>img,.cap-card:hover img,.cap-card:focus-visible img,.sp-market-section:hover .sp-market-media img{transform:scale(1.075)}
+.division-card:hover img[src$="automotive-unbranded-concept.png"],.division-card:focus-visible img[src$="automotive-unbranded-concept.png"],#oem-automotive:hover .sp-market-media img{transform:scale(1.21)}
+.division-card>div,.cap-card>div,.market-list a b,.sp-who-arrow,.sc-related-links a{transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s}
+.division-card:hover>div,.division-card:focus-visible>div{transform:translateY(-8px)}
+.market-list a:hover b,.market-list a:focus-visible b,.sp-who-work-grid a:hover .sp-who-arrow{transform:translate(4px,-4px)}
+.sp-who-work-grid a,.sc-process,.sp-market-section{transition:border-color .35s,box-shadow .35s,background-color .35s}
+.sp-who-work-grid a:hover,.sc-process:hover{box-shadow:0 12px 32px #10283c12}
+.division-button,.sc-hero-link,.sp-who-button,.text-link,.sp-mini-cta a,.sp-market-section>a{transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s}
+.division-button:hover,.sc-hero-link:hover,.sp-who-button:hover{transform:translateY(-3px)}
+.sp-dropdown[aria-expanded=true]+ul{animation:sp-menu-enter .22s ease-out both}
+}
+@keyframes sp-cinema-drift{from{transform:scale(1.025)}to{transform:scale(1.13) translate3d(-.65%,.35%,0)}}
+@keyframes sp-cinema-enter{from{opacity:.12;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes sp-slide-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sp-menu-enter{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.sp-cinema-item{animation:none!important;opacity:1!important;transform:none!important}}
+@media(max-width:760px){.home .division-controls button[data-go]{padding-top:12px}.home .division-slide.active:after{animation-name:sp-cinema-drift}}
