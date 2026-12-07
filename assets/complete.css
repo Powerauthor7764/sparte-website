@@ -225,3 +225,13 @@ body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0
 /* Shared header consistency on the dedicated Markets and UAV pages. */
 .sp-standalone .sp-header a{text-decoration:none!important}
 .sp-standalone .sp-header a:hover,.sp-standalone .sp-header a:focus-visible{text-decoration:none!important}
+
+/* User-approved automotive illustration: crop its narrow white frame within the existing media slots. */
+#oem-automotive .sp-market-media img{transform:scale(1.15);object-position:center center}
+#oem-automotive:hover .sp-market-media img{transform:scale(1.17)}
+.division-card:has(img[src$="automotive-unbranded-concept.png"]),.sc-hero-image:has(img[src$="automotive-unbranded-concept.png"]){overflow:hidden}
+.division-card img[src$="automotive-unbranded-concept.png"],.sc-hero-image img[src$="automotive-unbranded-concept.png"]{transform:scale(1.15);object-position:center center}
+.sp-auto-concept-bg{background-repeat:no-repeat;background-position:center center}
+@media(max-width:2000px){.home .division-slide.sp-auto-concept-bg{background-size:auto 116%}.division-detail.sp-auto-concept-bg{background-size:cover,auto 116%}}
+.sp-auto-image-note{display:block;color:#dce8ef;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0;line-height:1.5}
+@media(prefers-reduced-motion:reduce){#oem-automotive .sp-market-media img,#oem-automotive:hover .sp-market-media img{transform:scale(1.15)!important;transition:none!important}}

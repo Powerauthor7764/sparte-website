@@ -23,3 +23,6 @@ Manufacturing photograph and original partner marks: supplied through Spartec's 
 - **Visible usage:** Homepage UAV slide and division card; UAV page's illustrative background.
 - **Representation:** The pictured DJI Inspire aircraft is third-party stock photography, NOT a Spartec-manufactured UAV or evidence of a commercial relationship with DJI.
 - **Earlier photo:** `Urban Takeoff.jpg` (white CC0 drone) has been replaced in the public-facing design; its historical image-credit entry is retained as a source record.
+
+## User-approved automotive replacement
+`assets/automotive-unbranded-concept.png`: AI-assisted edit of the earlier illustrative stock car image, generated in ChatGPT and expressly selected by the user on December 6, 2026. The visible manufacturer marks were removed. It replaces the earlier automotive marketing photo in the homepage, OEM market section, Automotive division, and supporting manufacturing page. The underlying stock reference remains credited above. This is an illustrative concept, not a photo of a Spartec product or evidence of any OEM affiliation. The prior brief restricted AI imagery; this specific asset is a user-approved exception. Original image retained in repository history.
