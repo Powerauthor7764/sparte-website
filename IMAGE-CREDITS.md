@@ -26,3 +26,10 @@ Manufacturing photograph and original partner marks: supplied through Spartec's 
 
 ## User-approved automotive replacement
 `assets/automotive-unbranded-concept.png`: AI-assisted edit of the earlier illustrative stock car image, generated in ChatGPT and expressly selected by the user on December 6, 2026. The visible manufacturer marks were removed. It replaces the earlier automotive marketing photo in the homepage, OEM market section, Automotive division, and supporting manufacturing page. The underlying stock reference remains credited above. This is an illustrative concept, not a photo of a Spartec product or evidence of any OEM affiliation. The prior brief restricted AI imagery; this specific asset is a user-approved exception. Original image retained in repository history.
+
+## December 7 client review: fixed-wing UAV and TTC bus
+
+- UAV: First MQ-9 Reaper taxies at Creech AFB 2007.jpg, U.S. Air Force photo by Senior Airman Larry E. Reid Jr., public domain in the United States. Source: https://commons.wikimedia.org/wiki/File:First_MQ-9_Reaper_taxies_at_Creech_AFB_2007.jpg . Illustrative only; no manufacturer, government, customer or program affiliation is implied. Replaces the previous quadcopter in the homepage, UAV division and UAV market section. 
+- TTC bus: TTC bus 3461 - Nova LFS Hybrid.jpg, TheTrolleyPole, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Source: https://commons.wikimedia.org/wiki/File:TTC_bus_3461_-_Nova_LFS_Hybrid.jpg . Displayed cropped in the mass transportation market section with attribution and no customer relationship implied.
+- Both photos use verified external Wikimedia image URLs for this review. Download and optimize local copies and recheck licensing/endorsement requirements before production release.
+- Confirm US entity's legal/address/contact details and all certification claims with James prior to public launch.
