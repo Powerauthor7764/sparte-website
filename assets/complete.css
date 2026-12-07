@@ -184,3 +184,25 @@ body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0
 .sc-cta{padding-top:75px;padding-bottom:80px}
 .sc-related{padding-top:65px;padding-bottom:65px}
 }
+/* Dec 6 editorial market image pass: existing company-source photos and licensed UAV/auto stock only. */
+.sp-markets-page .sp-mini-hero{background-image:linear-gradient(95deg,#0b2035ee,#0b2035d8),url('../assets/dd62d1e8bb-manufacturing-header.jpg');background-size:cover;background-position:center}
+.sp-market-section{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.sp-market-media{position:relative;margin:0 0 24px;align-self:stretch;width:100%;background:#10273b;overflow:hidden}
+.sp-market-media img{display:block;width:100%;height:clamp(170px,18vw,235px);object-fit:cover;filter:saturate(.8) contrast(1.035);transition:transform .3s ease}
+.sp-market-section:hover .sp-market-media img{transform:scale(1.02)}
+.sp-market-media figcaption{position:absolute;left:12px;bottom:12px;font-size:10px;letter-spacing:.08em;font-weight:700;color:#fff;background:#0b2035c9;padding:7px 10px}
+.sp-market-section h2{margin-top:12px}
+.sp-market-section p{min-height:110px}
+.sp-market-section>a{margin-top:auto}
+@media(max-width:760px){.sp-market-media img{height:230px}.sp-market-section p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.sp-market-media img{transition:none!important}.sp-market-section:hover .sp-market-media img{transform:none!important}}
+
+.sp-legacy-markets-note{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#eaf0f5;padding:20px 6vw;margin:0 0 30px;border-bottom:1px solid #c0d1dd;font-size:14px;color:#253f51}
+.sp-legacy-markets-note strong{font-size:16px}
+.sp-legacy-markets-note span{max-width:650px}
+.sp-legacy-markets-note a{font-weight:700;color:#245575;text-decoration:underline}
+.sp-updated-sitemap{background:#eef3f6;padding:65px 7vw;margin:0 0 40px}
+.sp-updated-sitemap h2{font-size:clamp(28px,3.5vw,55px)!important}
+.sp-updated-sitemap>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sp-updated-sitemap a{font-size:15px;color:#19425d;padding:16px 12px;background:white;border:1px solid #d7e1e8}
+@media(max-width:760px){.sp-updated-sitemap>div{grid-template-columns:1fr}}
