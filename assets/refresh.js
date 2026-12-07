@@ -47,3 +47,21 @@ const observer=new IntersectionObserver(entries=>{
 items.forEach(el=>observer.observe(el));
 reduce.addEventListener('change',()=>{if(reduce.matches)items.forEach(el=>{el.classList.remove('sp-cinema-item');el.style.removeProperty('--sp-motion-delay')})});
 })();
+
+
+/* Corporate identity: identify both entities without assigning a US address. */
+(()=>{'use strict';
+document.querySelectorAll('.f-contact-wrap, .sp-mini-footer').forEach(box=>{
+  if(box.querySelector('.sp-us-entity'))return;
+  const name=[...box.querySelectorAll('p,strong')].find(el=>/^Spartec Composites Inc\.?\s*$/.test(el.textContent.trim()));
+  if(!name)return;
+  const label=document.createElement('p');
+  label.className='sp-us-entity';label.style.marginTop='12px';label.style.fontSize='13px';label.style.lineHeight='1.5';
+  label.textContent='Spartec Composites USA Inc.';
+  const contact=name.parentElement;
+  if(box.classList.contains('sp-mini-footer'))contact.append(label);else box.append(label);
+});
+document.querySelectorAll('.fusion-copyright-notice span').forEach(el=>{
+  if(el.childElementCount===0&&/^Spartec Composites Inc\.?\s*©\s*$/.test(el.textContent.trim()))el.textContent='© Spartec Composites Inc. | Spartec Composites USA Inc.';
+});
+})();
