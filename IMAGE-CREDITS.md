@@ -12,3 +12,14 @@ Manufacturing photograph and original partner marks: supplied through Spartec's 
 - **Used in:** Homepage UAV carousel/card; UAV information page.
 - **Presentation restriction:** Illustrative UAV imagery only. Do not imply Spartec manufactured the aircraft or participated in the depicted testing.
 - **Operational note:** Replace external image dependency with an approved, locally hosted original if available.
+
+## Current UAV hero photograph — December 6, 2026
+
+- **Local asset:** `assets/stock/uav-black-colin-watts.webp` (1600 px optimized WebP, locally hosted).
+- **Photographer:** Colin Watts.
+- **Original source:** https://unsplash.com/photos/black-drone-flying-in-the-sky-1WIrMbkcPyE
+- **License:** Unsplash License (commercial website use permitted, attribution not required): https://unsplash.com/license
+- **Downloaded from:** https://images.unsplash.com/photo-1589225643300-fbfd24356bc9
+- **Visible usage:** Homepage UAV slide and division card; UAV page's illustrative background.
+- **Representation:** The pictured DJI Inspire aircraft is third-party stock photography, NOT a Spartec-manufactured UAV or evidence of a commercial relationship with DJI.
+- **Earlier photo:** `Urban Takeoff.jpg` (white CC0 drone) has been replaced in the public-facing design; its historical image-credit entry is retained as a source record.
