@@ -116,3 +116,71 @@ body.sp-preview.page-id-11803 .sp-who-facilities img{height:430px!important;obje
 .sp-divisions-return{padding:40px var(--page-gutter) 100px;background:#fff}
 .sp-divisions-return a{display:inline-block;color:#20476a;border-bottom:1px solid #8da3b5;padding:10px 0;font-weight:700;font-size:15px}
 @media(max-width:600px){body.sp-preview.page-id-11803 .sp-who-facilities img{height:290px!important}.sp-divisions-return{padding:25px 24px 65px}}
+
+/* ================== Spartec Capabilities Editorial System ==================
+   These overrides build on the approved corporate navy/industrial typography.
+   Legacy content pages are preserved at their URLs; primary service pages use
+   clean capability-led main content rather than WordPress-era machine inventory.
+*/
+body.sp-preview.sc-custom .fusion-page-title-bar{display:none!important}
+body.sp-preview.sc-custom #main{padding:0!important;margin:0!important;max-width:none!important}
+body.sp-preview.sc-custom .fusion-row{max-width:1600px}
+.sc-page,.sc-hub{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#182c3d}
+.sc-page *, .sc-hub *{box-sizing:border-box}
+.sc-hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:610px;background:#091b2e;color:#fff}
+.sc-hero-copy{padding:clamp(70px,7.5vw,125px) 7vw;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.sc-hero-copy .eyebrow,.sc-hub-hero .eyebrow,.sc-cta .eyebrow{color:#93b8d0}
+.sc-hero h1{font-size:clamp(49px,5.5vw,90px)!important;line-height:1.04!important;letter-spacing:-.055em!important;margin:26px 0!important;font-weight:500!important;color:#fff!important}
+.sc-hero p{max-width:620px;font-size:clamp(17px,1.5vw,22px)!important;line-height:1.65!important;color:#d5e2ec}
+.sc-hero-image{position:relative;min-height:440px;background:#152c3c;overflow:hidden}
+body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0;width:100%;height:100%!important;max-width:none!important;object-fit:cover;filter:saturate(.86) brightness(.88)}
+.sc-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#091b2e35,transparent 65%);pointer-events:none}
+.sc-hero-link{display:inline-flex;gap:55px;align-items:center;justify-content:space-between;padding:17px 24px;background:#fff;color:#132b3d!important;font-size:14px;font-weight:700;margin-top:22px;text-decoration:none;border:1px solid #fff}
+.sc-hero-link:hover{background:#dfeaf2;color:#132b3d}
+.sc-intro{display:grid;grid-template-columns:1fr 1fr;gap:9vw;padding:115px 7vw;max-width:1800px;margin:auto}
+.sc-intro h2,.sc-processes-top h2,.sc-cta h2,.sc-hub-intro h2{font-size:clamp(35px,4.3vw,68px)!important;font-weight:500!important;line-height:1.12!important;letter-spacing:-.05em!important;margin:24px 0!important}
+.sc-intro h2 em,.sc-processes-top h2 em,.sc-hub-intro h2 em{color:#6288a5;font-style:normal}
+.sc-intro p{color:#4d6475;font-size:19px!important;line-height:1.77!important}
+.sc-inline-link{display:inline-flex;color:#245575!important;font-weight:700;text-decoration:none;border-bottom:1px solid #7e9fb7;padding:12px 0;font-size:14px}
+.sc-processes{padding:105px 7vw;background:#f0f4f6}
+.sc-processes-top{margin-bottom:50px}
+.sc-process-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sc-process{background:white;padding:35px 38px 42px;border:1px solid #e0e8ef;scroll-margin-top:130px}
+.sc-process-head span{font-size:11px;font-weight:700;letter-spacing:.16em;color:#6d8faa}
+.sc-process h2{font-size:clamp(24px,2vw,35px)!important;font-weight:500!important;letter-spacing:-.04em!important;margin:20px 0!important;line-height:1.25!important}
+.sc-process p{font-size:16px!important;line-height:1.75!important;color:#516777}
+.sc-process .sc-inline-link{margin-top:8px}
+.sc-anchor{display:block;height:0;scroll-margin-top:130px}
+.sc-related{padding:80px 7vw}
+.sc-related-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:35px}
+.sc-related-links a{padding:20px;border:1px solid #d4e0e7;color:#18334a!important;font-size:15px;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;gap:20px}
+.sc-related-links a:hover{background:#e7f0f5}
+.sc-cta{padding:95px 7vw;background:#0b1f31;color:white}
+.sc-cta h2{color:white!important}
+.sc-cta h2 em{color:#9ec0d7;font-style:normal}
+.sc-cta p{font-size:18px!important;color:#ccdbe4;line-height:1.65!important;max-width:680px}
+.sc-hub-hero{background:#0b1e30;color:#fff;padding:clamp(85px,9vw,150px) 7vw}
+.sc-hub-hero h1{font-size:clamp(46px,5.8vw,96px)!important;font-weight:500!important;line-height:1.05!important;letter-spacing:-.06em!important;color:#fff!important;max-width:1120px;margin:28px 0!important}
+.sc-hub-hero h1 em{color:#a0bed4;font-style:normal}
+.sc-hub-hero p{font-size:19px!important;line-height:1.7!important;color:#cbdbe5;max-width:750px}
+.sc-hub-body{padding:100px 7vw;background:#f2f5f7}
+.sc-hub-intro{margin-bottom:46px}
+.sc-hub .cap-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.sc-hub-note{font-size:16px!important;color:#647687;max-width:890px;line-height:1.7;margin-top:45px}
+.sc-home-lede{max-width:720px;margin:-10px 0 42px;color:#526577;font-size:17px!important}
+.home .sc-home-more{display:inline-block;margin-top:35px;padding-bottom:12px;color:#244e69;font-weight:700;border-bottom:1px solid #779cb9}
+@media(max-width:1000px){
+.sc-hero{grid-template-columns:1fr}.sc-hero-image{min-height:430px;order:-1}
+.sc-intro{grid-template-columns:1fr;gap:15px;padding:80px 24px}
+.sc-processes,.sc-related,.sc-cta,.sc-hub-body,.sc-hub-hero{padding-left:24px;padding-right:24px}
+.sc-hub .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.sc-hero-copy{padding:65px 24px 70px}.sc-hero-image{min-height:270px;max-height:350px}
+.sc-processes{padding-top:70px;padding-bottom:75px}
+.sc-process-list,.sc-related-links{grid-template-columns:1fr}
+.sc-process{padding:27px 24px}
+.sc-hub .cap-grid{grid-template-columns:1fr}
+.sc-cta{padding-top:75px;padding-bottom:80px}
+.sc-related{padding-top:65px;padding-bottom:65px}
+}
