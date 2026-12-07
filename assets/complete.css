@@ -237,7 +237,7 @@ body.sp-preview #main .sc-hero-image img{display:block;position:absolute;inset:0
 @media(prefers-reduced-motion:reduce){#oem-automotive .sp-market-media img,#oem-automotive:hover .sp-market-media img{transform:scale(1.15)!important;transition:none!important}}
 
 
-/* Cinematic motion system — progressive enhancement, no external runtime. */
+/* Cinematic motion system: progressive enhancement, no external runtime. */
 @media(prefers-reduced-motion:no-preference){
 .home .division-slide{transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),visibility 1.15s;isolation:isolate}
 .home .division-slide:after{background-size:cover;transform:scale(1.04);will-change:transform}
