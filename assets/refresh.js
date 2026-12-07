@@ -27,3 +27,23 @@ $$('.sp-search-button').forEach(b=>b.addEventListener('click',()=>showSearch('',
 $$('a[href^="#"]').forEach(a=>{if(a.getAttribute('href')==='#')a.addEventListener('click',e=>e.preventDefault())});
 })();
 document.querySelectorAll('.sp-play-video').forEach(button=>button.addEventListener('click',()=>{const frame=document.createElement('iframe');frame.title='Spartec: Part Trimming & Composite Tooling';frame.src='https://www.youtube-nocookie.com/embed/YOP9AHLJ7DM?autoplay=1&rel=0';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;button.parentElement.replaceChildren(frame)}));
+
+
+/* Shared editorial motion: elements remain visible if JS or observers fail. */
+(()=>{'use strict';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+if(!('IntersectionObserver' in window))return;
+const selector='.division-card,.cap-card,.sp-market-section,.sc-process,.sp-who-work-grid>a,.division-topics>article,.market-list>a,.reasons>li,.next-intro>div,.sp-approach-layout>div,.sp-approach-layout>figure,.sp-who-story>div,.sp-who-facilities>div,.sc-intro>div,.sc-related-links>a,.sp-who-hero-copy,.sc-hero-copy,.sp-mini-hero,.division-detail';
+const items=[...document.querySelectorAll(selector)];
+const observer=new IntersectionObserver(entries=>{
+  entries.filter(e=>e.isIntersecting).forEach((e,i)=>{
+    observer.unobserve(e.target);
+    if(reduce.matches||e.target.contains(document.activeElement))return;
+    e.target.style.setProperty('--sp-motion-delay',Math.min(i,4)*65+'ms');
+    e.target.classList.add('sp-cinema-item');
+    e.target.addEventListener('animationend',()=>{e.target.classList.remove('sp-cinema-item');e.target.style.removeProperty('--sp-motion-delay')},{once:true});
+  });
+},{threshold:0,rootMargin:'0px 0px -30px 0px'});
+items.forEach(el=>observer.observe(el));
+reduce.addEventListener('change',()=>{if(reduce.matches)items.forEach(el=>{el.classList.remove('sp-cinema-item');el.style.removeProperty('--sp-motion-delay')})});
+})();
