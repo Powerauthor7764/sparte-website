@@ -62,15 +62,12 @@
 .home .cap-card>div{background:linear-gradient(0deg,#071424f5 0%,#07142494 48%,#07142422 90%)}
 .home .next-stats{grid-template-columns:1fr 1fr 1.6fr}
 @media(min-width:901px){
-  .home .division-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .home .division-card{grid-column:span 2}
-  .home .division-card:nth-last-child(-n+2){grid-column:span 3}
+  .home .division-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .home .division-card>div{padding-left:clamp(22px,2.3vw,40px);padding-right:clamp(22px,2.3vw,40px)}
 }
 @media(max-width:900px){
   .home .next-stats{grid-template-columns:1fr 1fr}
   .home .next-stats p{grid-column:1/-1}
-  .home .division-card:last-child{grid-column:1/-1}
   .section-top{display:block}
   .section-top h2{width:auto}
 }
@@ -82,4 +79,50 @@
   .division-controls button{padding:10px 0}
   .home .cap-card>div{padding:24px}
   .market-list a{font-size:clamp(18px,5vw,23px)}
+}
+
+/* Naval division */
+.sp-preview.naval-page:not(.home) #main{padding:0!important}
+.naval-hero{background-image:linear-gradient(90deg,#061626ee 0%,#061626b0 32%,#0616260d 78%),url(spartec-naval-hero.webp);background-position:50% 55%;min-height:clamp(500px,44vw,860px)}
+.naval-hero h1{margin:16px 0 4px!important}
+.naval-hero p{color:white;font-size:clamp(18px,1.55vw,26px);margin:0 0 6px}
+.division-slide.naval-slide{background-position:50% 54%}
+.division-slide.naval-slide:before{background:linear-gradient(90deg,#061626eb 0%,#0616269e 34%,#06162605 77%)}
+.division-controls:before{content:"";position:absolute;inset:-75px calc(-1 * var(--page-gutter)) -38px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#071321e3)}
+.division-controls button[aria-pressed=true]{color:#fff;border-color:#fff}
+.home .division-card>div{background:linear-gradient(0deg,#071321fa 0%,#071321e0 48%,#07132100 100%);padding-top:110px}
+.home .division-card:last-child img{object-position:50% 50%}
+.naval-overview{max-width:1850px;padding:clamp(50px,6vw,104px) var(--page-gutter);margin:auto;color:#1e3146}
+.naval-overview h2{letter-spacing:-.045em;max-width:830px;margin:0 0 18px!important;text-wrap:balance}
+.sp-preview.naval-page #main .naval-overview h2{font-size:clamp(35px,4vw,68px)!important}
+.naval-overview h2 em{color:#3d50b9}
+.naval-overview p{max-width:790px;font-size:clamp(17px,1.35vw,21px);margin:0;line-height:1.65!important}
+.naval-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,54px);margin:44px 0 28px}
+.naval-examples figure{margin:0}
+.naval-photo{counter-reset:naval-example;position:relative;aspect-ratio:1.5;overflow:hidden;background:#11243a}
+#main .naval-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.naval-pin{counter-increment:naval-example;position:absolute;display:grid;place-items:center;line-height:1;color:#fff;font-size:14px;font-weight:700;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border-radius:50%;width:30px;height:30px;background:#0b2138;border:3px solid #ff8633;box-shadow:0 0 0 2px white,0 0 0 3px #061321}
+.naval-examples h3{font-size:clamp(24px,2vw,34px)!important;font-weight:500!important;margin:22px 0 8px!important;color:#10213c!important}
+.naval-pin:before{content:counter(naval-example)}
+.naval-examples ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:example-list}
+.naval-examples li{counter-increment:example-list;display:flex;align-items:center;gap:12px;padding:9px 0;color:#1f334c;font-size:clamp(16px,1.2vw,18px);line-height:1.35;border-top:1px solid #d8e1ed}
+.naval-examples li:before{content:counter(example-list);display:inline-grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#0b2138;color:#fff;font-size:13px;font-weight:700;border:2px solid #ff8633}
+.naval-overview .naval-credit{font-size:14px;color:#506278;max-width:1060px}
+.naval-credit a,.naval-return{color:#3849a9;text-decoration:underline;text-underline-offset:3px}
+.naval-enquiry{margin:42px 0 38px;border-top:1px solid #cfd6e0;padding-top:34px}
+.naval-enquiry .text-link{display:inline-block;margin-top:18px}
+.naval-return{display:inline-block;font-size:16px}
+@media(max-width:780px){
+  .naval-examples{grid-template-columns:1fr;gap:36px;margin-top:32px}
+  .naval-hero,.division-slide.naval-slide{background-position:42% center}
+  .naval-hero{min-height:480px;background-image:linear-gradient(90deg,#061626db,#06162652),url(spartec-naval-hero.webp)}
+  .division-controls{gap:10px}
+  .division-controls .division-pause{flex-basis:92px}
+}
+@media(max-width:600px){
+  .division-controls{gap:6px 16px}
+  .division-slide.naval-slide:before{background:linear-gradient(90deg,#061626db,#06162650)}
+  .naval-photo{aspect-ratio:1.38}
+  .naval-pin{width:24px;height:24px;border-width:2px;font-size:12px}
+  .sp-preview.naval-page #main .naval-overview h2{font-size:35px!important}
 }
