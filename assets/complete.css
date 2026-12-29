@@ -21,7 +21,7 @@
 .markets-page{padding:70px var(--page-gutter) 100px}
 .market-block{padding:48px 0;border-bottom:1px solid #d7dce5;max-width:900px}
 .market-block h2{font-size:clamp(28px,3vw,44px)!important;font-weight:400!important;margin:8px 0 16px}
-.market-pending{opacity:.75;font-size:15px}
+
 .market-list-10{display:grid;grid-template-columns:1fr 1fr}
 .cap-lede,.services-note{max-width:720px;font-size:18px;line-height:1.6;margin:18px 0 28px;color:#3a4a61}
 .cap-grid-4{grid-template-columns:repeat(2,1fr)}
@@ -41,3 +41,45 @@
 .cap-card>div{z-index:1}
 .cap-card b{z-index:2}
 .home .cap-card>img{filter:brightness(.72) saturate(.9)}
+
+/* Division pages and contact selection */
+.division-copy{padding-top:clamp(46px,6vw,96px);padding-bottom:18px}
+.division-copy>div{max-width:820px}
+.division-copy p{font-size:clamp(17px,1.38vw,21px);line-height:1.7;margin:0 0 1.2em;color:#243247}
+.division-copy .image-note{margin:20px 0 0;font-size:14px;color:#526379}
+.division-detail h1{font-size:clamp(42px,6.4vw,114px)!important;max-width:100%;overflow-wrap:normal;text-wrap:balance}
+.division-detail p{line-height:1.5}
+.division-select{display:block;font-size:16px;margin:0 0 20px}
+.division-select select{display:block;width:100%;max-width:380px;padding:12px;border:1px solid #b5bdca;border-radius:3px;margin-top:8px;background:white;color:#243247;font:inherit}
+.division-button{max-width:100%;box-sizing:border-box}
+.market-block .division-button{background:#182b46;color:white!important;margin:15px 0 0;display:table}
+.market-block .division-button:hover{background:#3849bf}
+.market-block{scroll-margin-top:16px}
+.credentials-layout p{font-size:18px;line-height:1.6;max-width:550px}
+.credentials-layout>img{width:100%;height:auto;object-fit:cover}
+.home .cap-card b{position:static;margin-top:14px}
+.home .cap-card p{max-width:100%;min-height:0}
+.home .cap-card>div{background:linear-gradient(0deg,#071424f5 0%,#07142494 48%,#07142422 90%)}
+.home .next-stats{grid-template-columns:1fr 1fr 1.6fr}
+@media(min-width:901px){
+  .home .division-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .home .division-card{grid-column:span 2}
+  .home .division-card:nth-last-child(-n+2){grid-column:span 3}
+  .home .division-card>div{padding-left:clamp(22px,2.3vw,40px);padding-right:clamp(22px,2.3vw,40px)}
+}
+@media(max-width:900px){
+  .home .next-stats{grid-template-columns:1fr 1fr}
+  .home .next-stats p{grid-column:1/-1}
+  .home .division-card:last-child{grid-column:1/-1}
+  .section-top{display:block}
+  .section-top h2{width:auto}
+}
+@media(max-width:600px){
+  .division-slide h1,.division-slide h2{font-size:clamp(44px,14vw,64px)!important}
+  .division-detail{padding:72px 24px;min-height:480px}
+  .division-copy{padding:48px 24px 20px}
+  .division-controls{gap:6px 14px}
+  .division-controls button{padding:10px 0}
+  .home .cap-card>div{padding:24px}
+  .market-list a{font-size:clamp(18px,5vw,23px)}
+}
