@@ -5,26 +5,25 @@ if(control){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const videos=Array.from(board.querySelectorAll('video[data-src]'));
   let requested=!reduced.matches&&!navigator.connection?.saveData;
-  let visible=true;
-  const active=()=>requested&&visible&&!document.hidden;
+  const visible=new Set();
+  const canPlay=video=>requested && visible.has(video) && !document.hidden;
   function sync(){
-    const play=active();
-    board.classList.toggle('is-playing',play);
-    const action=requested?'Pause division motion':'Play division motion';
-    control.title=action;
+    board.classList.toggle('is-playing',requested);
+    const action=requested?'Pause videos':'Play videos';
+    control.querySelector('b').textContent=action;
     control.setAttribute('aria-label',action);
     videos.forEach((video,index)=>{
       clearTimeout(video.startTimer);
-      if(!play){video.pause();return}
+      if(!canPlay(video)){video.pause();return}
       if(!video.paused)return;
       video.startTimer=setTimeout(()=>{
-        if(!active()||video.error)return;
+        if(!canPlay(video)||video.error)return;
         video.muted=true;
         if(!video.hasAttribute('src'))video.src=video.dataset.src;
         video.play().catch(error=>{
           if(error.name!=='AbortError')video.classList.remove('has-frame');
         });
-      },video.hasAttribute('src')?0:index*130);
+      },video.hasAttribute('src')?0:index*80);
     });
   }
   videos.forEach(video=>{
@@ -48,7 +47,26 @@ if(control){
   reduced.addEventListener('change',()=>{requested=!reduced.matches&&!navigator.connection?.saveData;sync()});
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window){
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(board);
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting && entry.intersectionRatio>=0.12)visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      sync();
+    },{threshold:0.12,rootMargin:'-80px 0px 0px'});
+    videos.forEach(video=>observer.observe(video));
+  }else{
+    const update=()=>{
+      videos.forEach(video=>{
+        const box=video.getBoundingClientRect();
+        if(box.bottom>80 && box.top<innerHeight)visible.add(video);
+        else visible.delete(video);
+      });
+      sync();
+    };
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
   }
   sync();
 }
