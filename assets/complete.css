@@ -83,7 +83,7 @@
 
 /* Naval division */
 .sp-preview.naval-page:not(.home) #main{padding:0!important}
-.naval-hero{background-image:linear-gradient(90deg,#061626ee 0%,#061626b0 32%,#0616260d 78%),url(spartec-naval-hero.webp);background-position:50% 55%;min-height:clamp(500px,44vw,860px)}
+.naval-hero{background-image:linear-gradient(90deg,#061626ee 0%,#061626b0 32%,#0616260d 78%),url(naval-sea-wide.webp);background-position:50% 55%;min-height:clamp(500px,44vw,860px)}
 .naval-hero h1{margin:16px 0 4px!important}
 .naval-hero p{color:white;font-size:clamp(18px,1.55vw,26px);margin:0 0 6px}
 .division-slide.naval-slide{background-position:50% 54%}
@@ -115,7 +115,7 @@
 @media(max-width:780px){
   .naval-examples{grid-template-columns:1fr;gap:36px;margin-top:32px}
   .naval-hero,.division-slide.naval-slide{background-position:42% center}
-  .naval-hero{min-height:480px;background-image:linear-gradient(90deg,#061626db,#06162652),url(spartec-naval-hero.webp)}
+  .naval-hero{min-height:480px;background-image:linear-gradient(90deg,#061626db,#06162652),url(naval-sea-wide.webp)}
   .division-controls{gap:10px}
   .division-controls .division-pause{flex-basis:92px}
 }
@@ -352,3 +352,5 @@
   .home .division-controls button small{display:block}
   .hero-actions{margin-top:12px}
 }
+
+details.motion-credits{padding-bottom:4px}p.motion-notice{margin:0;padding-bottom:24px;color:#c6d2e2}
