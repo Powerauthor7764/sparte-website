@@ -192,3 +192,77 @@
 .motion-credits a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:740px){#main .tile-uav :is(img,video){object-fit:contain;background:#b3cadf;object-position:50% 33%}#main .tile-commercial :is(img,video){object-position:50% 44%}}
 @media(prefers-reduced-motion:reduce){#main .division-tile video{transition:none}}
+
+/* First screen: a single sentence and six interactive divisions. */
+.home #main .six-pack{display:flex;flex-direction:column;min-height:calc(100svh - var(--header-height));height:clamp(530px,calc(100svh - var(--header-height)),1190px)}
+.home #main .project-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#0b1727;padding:12px clamp(22px,3.1vw,72px)}
+.home #main .project-intro #division-title{position:static;clip-path:none;height:auto;width:auto;overflow:visible;white-space:normal;color:#fff!important;font-size:clamp(17px,1.35vw,26px)!important;font-weight:400!important;letter-spacing:-.012em;line-height:1.35!important;margin:0!important}
+.project-intro a,.project-contact .project-send{display:inline-flex;align-items:center;gap:12px;flex-shrink:0;font-size:15px;font-weight:600;line-height:1.35;text-decoration:none!important;color:white!important;border-bottom:1px solid #95b2e5;padding:8px 0}
+.project-intro a:hover{border-color:#fff;color:#c3d8ff!important}
+.project-intro a:focus-visible{outline:3px solid white;outline-offset:4px}
+.home .division-board{position:relative;flex:1;min-height:0;height:auto}
+.home #main>.next-intro,.home #main>.next-capabilities,.home #main>.next-markets,.home #main>.next-partners,.home #main>.next-learning,.home #main>.complete-section,.home #main>.next-cta{padding-block:clamp(34px,3.7vw,72px)}
+.home #main .section-top{margin-bottom:28px;align-items:center}
+.home #main .section-top .cap-lede{margin:0;max-width:44ch;line-height:1.55}
+.home #main .cap-card,.home #main .cap-card>div{min-height:clamp(260px,21vw,410px)}
+.home #main .cap-card>div{background:linear-gradient(0deg,#061426fa,#061426ad 48%,#06142633 95%)}
+.home #main .cap-card p{margin:0}
+.home #main .process-links{display:flex;flex-wrap:wrap;gap:12px 36px;padding-top:22px}
+.home #main .process-links a{font-weight:600;font-size:16px;color:#283c9c;text-underline-offset:5px}
+.home #main .process-links a:hover{text-decoration:underline}
+.home #main .project-brief{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 7vw}
+.home #main .project-brief h2{grid-row:span 2;font-size:clamp(34px,3.7vw,65px)!important;line-height:1.12!important;margin:0!important}
+.home #main .project-brief p{margin:0;color:#ecf3ff;line-height:1.55}
+.home #main .project-brief a{justify-self:start;margin:0}
+.home #main .next-cta>a{margin:0;font-size:clamp(34px,4.5vw,80px)}
+.home #main .next-cta>b{display:none}
+.home #main .next-cta>a b{position:absolute;right:0}
+.home #main .next-cta>a{padding-right:1.3em}
+.home #main .next-markets{gap:5vw}
+.home #main .next-markets h2 em{color:#b5c5ff}
+@media(max-width:900px){
+ .home #main .project-brief{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+ .home #main .section-top .cap-lede{margin-top:12px}
+ .home #main .project-intro{gap:15px;padding:11px 18px}
+ .home #main .project-intro #division-title{font-size:16px!important}
+ .home #main .project-intro a{font-size:14px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:610px){
+ .home #main .six-pack{height:clamp(560px,calc(100svh - var(--header-height)),1040px)}
+ .home #main .project-intro{align-items:flex-start;flex-direction:column;gap:0;padding:12px 17px 10px}
+ .home #main .project-intro #division-title{font-size:clamp(15px,3.95vw,19px)!important}
+ .home #main .project-intro a{padding:6px 0}
+ .home #main .project-brief h2{font-size:32px!important}
+ .home #main .cap-card,.home #main .cap-card>div{min-height:240px}
+}
+@media(max-height:620px) and (orientation:landscape) {
+ .home #main .six-pack{height:auto;min-height:0}
+ .home .division-board{min-height:345px}
+ .home #main .project-intro{padding-block:8px}
+}
+@media(max-width:610px) and (orientation:landscape){.home .division-board{min-height:480px}}
+/* A real submission path and an optional, explicitly local draft. */
+.sp-preview:not(.home) #main.project-page{padding:clamp(30px,4vw,70px) var(--page-gutter)!important}
+.project-page #project{font-size:clamp(38px,4.4vw,70px)!important;line-height:1.1!important;margin:0 0 20px!important;color:#121f33!important}
+.project-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(36px,7vw,120px);align-items:start}
+.project-contact p{margin:0 0 15px;max-width:62ch}
+.project-contact .project-send{display:inline-flex;justify-content:center;background:#3148b2;padding:15px 24px;border:0;font-size:17px}
+.project-contact .project-send:hover{background:#1a2d83}
+.project-contact .project-note{margin-top:12px;font-size:15px;color:#536076}
+.project-page .sp-contact-form{display:grid;gap:16px;margin-top:22px;max-width:780px}
+.project-page .sp-contact-form label{display:block;color:#132338;font-size:15px;margin:0}
+.project-page .sp-contact-form input:not([type=submit]),.project-page .sp-contact-form textarea{display:block;font-size:16px;margin:8px 0 0;width:100%;max-width:100%;padding:13px 16px;min-height:48px;background:white;box-sizing:border-box}
+.project-page .sp-contact-form textarea{min-height:125px;resize:vertical;line-height:1.5}
+.project-page .sp-contact-form p{margin:0}
+.project-page .sp-form-status:empty{display:none}
+.project-page .sp-contact-form input[type=submit]{font-size:15px;border:1px solid #3148b2;color:#263e9f;background:white;padding:13px 24px;cursor:pointer;font-weight:600}
+.project-page .sp-contact-form input[type=submit]:hover{background:#eff3ff}
+.project-page .sp-contact-form .draft-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.project-page .sp-map{margin:24px 0 0}
+.project-page .sp-map iframe{width:100%;height:260px}
+.project-page .project-office{padding:24px;background:#f3f5f9}
+.project-page .project-office address{font-style:normal;line-height:1.7}
+.project-page .project-office h2{margin:0 0 14px!important;font-size:28px!important}
+.project-page .project-anchor{display:block;scroll-margin-top:12px;height:0}
+.project-page a:focus-visible,.project-page input:focus-visible,.project-page select:focus-visible,.project-page textarea:focus-visible{outline:2px solid #344db1;outline-offset:3px}
+@media(max-width:820px){.project-layout,.project-page .sp-contact-form .draft-row{grid-template-columns:1fr}.project-page .project-office{padding:20px}}

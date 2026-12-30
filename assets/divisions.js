@@ -40,7 +40,7 @@ if(control){
   }
   sync();
 }
-const form=document.querySelector('.sp-contact-form');if(form){const label=document.createElement('label');label.className='division-select';label.textContent='Which division can help?';const select=document.createElement('select');select.name='division';['General enquiry','Defense','Industrial','Automotive','Commercial','UAV','Naval'].forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name==='General enquiry'?name:'Spartec '+name+(name==='UAV'?' & Drone':'');select.append(o)});label.append(select);form.prepend(label);function setDivision(){
+const form=document.querySelector('.sp-contact-form');if(form){const label=document.createElement('label');label.className='division-select';label.textContent='Which division can help?';const select=document.createElement('select');select.name='division';['General enquiry','Defense','Industrial','Automotive','Commercial','UAV','Naval'].forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name==='General enquiry'?name:'Spartec '+name+(name==='UAV'?' & Drone':'');select.append(o)});label.append(select);form.querySelector(".sp-form-note").after(label);function setDivision(){
   const match=location.hash.match(/^#division-(defense|industrial|automotive|commercial|uav|naval)$/i);
   if(!match)return;
   const key=match[1].toLowerCase();
