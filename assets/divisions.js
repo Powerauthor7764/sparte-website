@@ -28,6 +28,18 @@ if(control){
     });
   }
   videos.forEach(video=>{
+    // Follow the moving subject when a portrait tile crops the wide shot.
+    const tile=video.parentElement;
+    if(tile?.classList.contains('tile-commercial')||tile?.classList.contains('tile-defense')){
+      const van=tile.classList.contains('tile-commercial');
+      const frame=()=>{
+        const t=video.currentTime;
+        const position=van?Math.min(100,Math.max(0,17*t-3)):Math.min(90,12+t*13);
+        tile.style.setProperty('--subject-x',position+'%');
+      };
+      video.addEventListener('timeupdate',frame);
+      video.addEventListener('playing',frame);
+    }
     video.addEventListener('playing',()=>video.classList.add('has-frame'));
     video.addEventListener('error',()=>video.classList.remove('has-frame'));
   });
