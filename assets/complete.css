@@ -282,7 +282,7 @@
 @media(max-height:650px) and (max-width:480px) and (orientation:portrait){
  .home #main .six-pack{height:calc(100svh - var(--header-height));min-height:475px}
  .home #main .project-intro{padding:8px 14px}
- .home #main .project-intro #division-title{font-size:14px!important;line-height:1.24!important}
+ .home #main .project-intro #division-title{font-size:14px!important;line-height:1.24!important;text-wrap:balance;padding-right:3px}
  .home #main .project-intro a{padding:5px 0}
  .home #main .division-tile{padding:10px 12px}
 }
