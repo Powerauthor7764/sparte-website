@@ -104,3 +104,9 @@
   .home .tile-name {font-size:16px}
   .home .tile-arrow {width:9px;height:9px}
 }
+
+.home #main .division-tile .tile-name {
+  color:#5368c5;
+  text-shadow:0 1px 3px #020817,0 0 12px #020817;
+}
+.home #main .division-tile .tile-description {color:#fff;text-shadow:0 1px 3px #020817}
