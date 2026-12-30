@@ -1,0 +1,104 @@
+/* Homepage industry selector */
+.home #main .six-pack {
+  --space:clamp(20px,3.4svh,48px);
+  --gap:clamp(12px,1.2vw,24px);
+  padding-block:var(--space);
+}
+.home #main .division-heading {
+  margin:0 0 var(--space);
+  align-items:flex-end;
+  gap:12px;
+}
+.home #main #division-title {
+  font:inherit!important;
+  font-size:clamp(21px,min(2.15vw,3.65svh),42px)!important;
+  font-weight:400!important;
+  color:#17273e!important;
+  line-height:1.2!important;
+  letter-spacing:-.035em!important;
+  margin:0!important;
+  text-transform:none!important;
+}
+#division-title em {
+  display:block;
+  font-size:clamp(42px,min(4.6vw,7.6svh),94px);
+  letter-spacing:-.055em;
+  line-height:1.07;
+  color:#5368c5;
+  font-style:normal;
+  margin-top:5px;
+}
+.home #main .tile-motion {
+  cursor:pointer;
+  background:transparent;
+  color:#17273e;
+  padding:0 4px;
+  gap:9px;
+  border:0;
+  min-height:44px;
+}
+.home #main .tile-motion:hover {color:#4059bc}
+.home #main .tile-motion span {border-left-color:currentColor}
+.home #main .tile-motion.is-playing span {border-inline:3px solid currentColor;width:9px;height:12px}
+.home #main .tile-motion b {font-size:13px;font-weight:500}
+.home #main .division-board {gap:var(--gap)}
+.home #main .division-tile {
+  aspect-ratio:auto;
+  min-height:182px;
+  padding:clamp(16px,min(1.75vw,2.75svh),36px);
+}
+@media(min-width:901px) {
+  .home #main .division-board {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home #main .division-tile {
+    height:clamp(182px,calc((100svh - var(--header-height) - 3 * var(--space) - var(--gap) - max(78px,13.6svh) - 10px) / 2),18.5vw);
+  }
+}
+.home .tile-name {font-size:clamp(24px,min(2.45vw,4.2svh),54px)}
+.home .tile-description {margin-top:6px;font-size:clamp(13px,1.02vw,20px)}
+.home .tile-arrow {
+  display:block;
+  width:15px;
+  height:15px;
+  flex:none;
+  margin:0 2px 4px 0;
+  border-right:2px solid currentColor;
+  border-top:2px solid currentColor;
+  position:relative;
+}
+.home .tile-arrow::before {
+  content:"";
+  position:absolute;
+  height:2px;
+  width:140%;
+  top:-1px;
+  right:-1px;
+  transform-origin:right center;
+  transform:rotate(-45deg);
+  background:currentColor;
+}
+.home .sp-backtop {display:none!important}
+@media(max-width:900px) {
+  .home #main .six-pack {--space:clamp(16px,2.6svh,30px);--gap:clamp(8px,1.6vw,14px);padding-inline:4vw}
+  .home #main .division-board {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home #main .division-tile {min-height:0;height:clamp(148px,calc((100svh - 208px - 3 * var(--space) - 2 * var(--gap)) / 3),35vw)}
+  .home #main .tile-motion {justify-content:center;min-width:44px;border-radius:50%;background:#eff2fa}
+  .home #main .tile-motion b {display:none}
+  .home #main .tile-motion:hover {background:#e4e9f6}
+  .home #main #division-title {font-size:clamp(16px,2.6vw,22px)!important}
+  #division-title em {font-size:clamp(30px,5.2vw,44px)}
+}
+@media(max-width:660px) {
+  .home #main .division-heading {align-items:center;gap:5px}
+  .home #main #division-title {font-size:clamp(14px,3.8vw,20px)!important}
+  #division-title em {font-size:clamp(22px,6.35vw,34px);margin-top:4px}
+  .home #main .division-tile {height:clamp(143px,calc((100svh - 155px - 3 * var(--space) - 2 * var(--gap)) / 3),49vw);padding:12px 10px}
+  .home .tile-name {font-size:clamp(17px,4.55vw,26px)}
+  .home .tile-arrow {width:10px;height:10px;margin:0 2px 3px 0}
+  .home #main .tile-description {display:none}
+  .home #main .tile-motion {min-width:40px;min-height:40px}
+}
+@media(max-width:365px) {
+  .home #main .division-tile {padding:10px 8px}
+  .home .tile-name {font-size:16px}
+  .home .tile-arrow {width:9px;height:9px}
+}
