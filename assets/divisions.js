@@ -1,67 +1,129 @@
 (()=>{'use strict';
-const board=document.querySelector('.six-pack');
-const control=board?.querySelector('.tile-motion');
-if(control){
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const videos=Array.from(board.querySelectorAll('video[data-src]'));
-  let requested=!reduced.matches&&!navigator.connection?.saveData;
-  const visible=new Set();
-  const canPlay=video=>requested && visible.has(video) && !document.hidden;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const deferMotion=()=>reduced.matches||navigator.connection?.saveData;
+const hero=document.querySelector('.division-hero');
+if(hero){
+  const slides=[...hero.querySelectorAll('.division-slide')];
+  const buttons=[...hero.querySelectorAll('[data-go]')];
+  const pause=hero.querySelector('.division-pause');
+  const status=hero.querySelector('.division-status');
+  let current=0, paused=deferMotion(), onScreen=true, timer;
+  function show(next,manual=false){
+    current=next;
+    slides.forEach((slide,i)=>{
+      slide.classList.toggle('active',i===current);
+      slide.setAttribute('aria-hidden',String(i!==current));
+      slide.inert=i!==current;
+      buttons[i].setAttribute('aria-pressed',String(i===current));
+    });
+    if(manual)status.textContent=buttons[current].textContent.trim()+' selected';
+  }
+  function schedule(){
+    clearTimeout(timer);
+    const running=onScreen&&!document.hidden&&!paused;
+    hero.classList.toggle('motion-paused',!running);
+    pause.textContent=paused?'Play slideshow':'Pause slideshow';
+    if(running)timer=setTimeout(()=>{show((current+1)%slides.length);schedule()},8000);
+  }
+  buttons.forEach((button,i)=>{
+    const select=index=>{paused=true;show(index,true);schedule()};
+    button.addEventListener('click',()=>select(i));
+    button.addEventListener('keydown',event=>{
+      const keys={Home:0,End:buttons.length-1,ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length};
+      if(!(event.key in keys))return;
+      event.preventDefault();
+      select(keys[event.key]);
+      buttons[current].focus();
+    });
+  });
+  pause.addEventListener('click',()=>{paused=!paused;schedule()});
+  hero.addEventListener('focusin',e=>{if(e.target!==pause){paused=true;schedule()}});
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',()=>{paused=deferMotion();schedule()});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;schedule()},{rootMargin:'-85px 0px 0px'}).observe(hero);
+  }
+  show(0);
+  schedule();
+}
+
+const board=document.querySelector('.division-board');
+const control=document.querySelector('.tile-motion');
+if(board&&control){
+  const videos=[...board.querySelectorAll('video[data-src]')];
+  let requested=!deferMotion(), visible=false, approaching=false;
+  const active=()=>requested&&visible&&!document.hidden;
+  const loading=new Set();
+  const localURLs=new Map();
+  function start(video){
+    if(!active()||!video.hasAttribute('src')||!video.paused||video.error)return;
+    video.play().catch(e=>{
+      if(e.name==='AbortError')return;
+      if(e.name==='NotAllowedError'&&active()){requested=false;sync()}
+      else video.classList.remove('has-frame');
+    });
+  }
+  async function prepare(video){
+    if(loading.has(video)||video.hasAttribute('src'))return;
+    loading.add(video);
+    video.muted=true;
+    let src=video.dataset.src;
+    // Keep one complete local copy of each short clip. Seeking on every loop
+    // must not depend on a new network range request.
+    try{
+      const response=await fetch(src,{credentials:'same-origin'});
+      if(!response.ok||!response.headers.get('content-type')?.includes('video/mp4'))throw Error('Use native source');
+      const blob=await response.blob();
+      if(!blob.size)throw Error('Empty video');
+      src=URL.createObjectURL(blob);
+      localURLs.set(video,src);
+    }catch{ /* let the native player request the original MP4 instead */ }
+    loading.delete(video);
+    video.preload='auto';
+    video.src=src;
+    if(active())start(video);
+  }
   function sync(){
-    board.classList.toggle('is-playing',requested);
     const action=requested?'Pause videos':'Play videos';
+    control.classList.toggle('is-playing',requested);
     control.querySelector('b').textContent=action;
     control.setAttribute('aria-label',action);
-    videos.forEach((video,index)=>{
-      clearTimeout(video.startTimer);
-      if(!canPlay(video)){video.pause();return}
-      if(!video.paused)return;
-      video.startTimer=setTimeout(()=>{
-        if(!canPlay(video)||video.error)return;
-        video.muted=true;
-        if(!video.hasAttribute('src'))video.src=video.dataset.src;
-        video.play().catch(error=>{
-          if(error.name!=='AbortError')video.classList.remove('has-frame');
-        });
-      },video.hasAttribute('src')?0:index*80);
+    videos.forEach(video=>{
+      if(requested&&!document.hidden&&(approaching||visible))prepare(video);
+      if(active())start(video);
+      else if(!video.paused)video.pause();
     });
   }
   videos.forEach(video=>{
-    // Follow the moving subject when a portrait tile crops the wide shot.
-    const tile=video.parentElement;
-    if(tile?.classList.contains('tile-commercial')||tile?.classList.contains('tile-defense')){
-      const van=tile.classList.contains('tile-commercial');
-      const frame=()=>{
-        const t=video.currentTime;
-        const position=van?Math.min(100,Math.max(0,17*t-3)):Math.min(90,12+t*13);
-        tile.style.setProperty('--subject-x',position+'%');
-      };
-      video.addEventListener('timeupdate',frame);
-      video.addEventListener('playing',frame);
-    }
     video.addEventListener('playing',()=>video.classList.add('has-frame'));
-    video.addEventListener('error',()=>video.classList.remove('has-frame'));
+    video.addEventListener('error',()=>{
+      video.classList.remove('has-frame');
+      if(localURLs.has(video)){
+        URL.revokeObjectURL(localURLs.get(video));
+        localURLs.delete(video);
+        video.src=video.dataset.src;
+        start(video);
+      }
+    });
+    video.addEventListener('canplay',()=>start(video));
   });
   control.hidden=false;
   control.addEventListener('click',()=>{requested=!requested;sync()});
-  reduced.addEventListener('change',()=>{requested=!reduced.matches&&!navigator.connection?.saveData;sync()});
+  reduced.addEventListener('change',()=>{requested=!deferMotion();sync()});
   document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',event=>{
+    if(!event.persisted)localURLs.forEach(src=>URL.revokeObjectURL(src));
+  });
+  // The entire grid is one playback region. A card crossing the edge of the
+  // viewport must not pause the other five or restart a partially played clip.
   if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting && entry.intersectionRatio>=0.12)visible.add(entry.target);
-        else visible.delete(entry.target);
-      });
-      sync();
-    },{threshold:0.12,rootMargin:'-80px 0px 0px'});
-    videos.forEach(video=>observer.observe(video));
+    new IntersectionObserver(([entry])=>{approaching=entry.isIntersecting;sync()},{rootMargin:'0px 0px 25% 0px'}).observe(board);
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{rootMargin:'-78px 0px 0px'}).observe(board);
   }else{
     const update=()=>{
-      videos.forEach(video=>{
-        const box=video.getBoundingClientRect();
-        if(box.bottom>80 && box.top<innerHeight)visible.add(video);
-        else visible.delete(video);
-      });
+      const box=board.getBoundingClientRect();
+      approaching=box.top<innerHeight*1.25&&box.bottom>0;
+      visible=box.top<innerHeight&&box.bottom>78;
       sync();
     };
     window.addEventListener('scroll',update,{passive:true});

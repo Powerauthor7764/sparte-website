@@ -22,7 +22,7 @@ Manufacturing photograph and original partner marks: supplied through Spartec's 
 
 ## Homepage video preview
 
-All six tiles use footage and still frames from the same source. The clips are illustrative, not evidence of specific customers, products, facilities or endorsements. All were shortened and encoded without audio; the Defense clip is slowed, cropped and colour adjusted and the Commercial clip is cropped.
+All six tiles use footage and still frames from the same source. The clips are illustrative, not evidence of specific customers, products, facilities or endorsements. All were shortened and encoded without audio; The Defense clip is cropped and colour adjusted, and the Commercial clip is cropped. Current videos are encoded at 25 or 30 fps without audio.
 
 - assets/defense-loop.mp4 and assets/defense-poster.webp: Israyosoy S., https://www.pexels.com/video/mexican-military-parade-with-armored-vehicles-in-mexico-city-28697447/ — Pexels License (https://www.pexels.com/license/).
 - assets/industrial-loop.mp4 and assets/industrial-poster.webp: Kerim Gökali, https://www.pexels.com/video/precision-cnc-milling-machine-in-action-35144992/ — Pexels License (https://www.pexels.com/license/).
